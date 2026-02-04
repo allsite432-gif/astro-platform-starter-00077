@@ -1,19 +1,139 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+import TrackingForm from '../components/TrackingForm.astro';
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="GlobalTracking - Worldwide Shipping Tracking">
+    <div class="text-center mb-12">
+        <h1 class="mb-4">Track Your Shipment</h1>
+        <p class="text-lg text-gray-300 max-w-2xl mx-auto">
+            Enter your tracking number below to get real-time updates on your package location and delivery status.
+        </p>
+    </div>
+
+    <TrackingForm />
+
+    <div id="tracking-results" class="mt-12"></div>
+
+    <section class="mt-20">
+        <h2 class="text-center mb-10">Why Choose GlobalTracking?</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-gray-800/50 p-6 rounded-lg text-center">
+                <div class="text-4xl mb-4">📦</div>
+                <h3 class="text-xl font-semibold mb-2">Real-Time Updates</h3>
+                <p class="text-gray-400">Track your package every step of the way with live status updates.</p>
+            </div>
+            <div class="bg-gray-800/50 p-6 rounded-lg text-center">
+                <div class="text-4xl mb-4">🌍</div>
+                <h3 class="text-xl font-semibold mb-2">Global Coverage</h3>
+                <p class="text-gray-400">We deliver to over 200 countries and territories worldwide.</p>
+            </div>
+            <div class="bg-gray-800/50 p-6 rounded-lg text-center">
+                <div class="text-4xl mb-4">🔒</div>
+                <h3 class="text-xl font-semibold mb-2">Secure Shipping</h3>
+                <p class="text-gray-400">Your packages are insured and handled with care.</p>
+            </div>
+        </div>
+    </section>
 </Layout>
+
+<script>
+    const form = document.getElementById('tracking-form') as HTMLFormElement;
+    const resultsDiv = document.getElementById('tracking-results');
+    const trackingInput = document.getElementById('tracking-number') as HTMLInputElement;
+
+    form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const trackingNumber = trackingInput?.value?.trim();
+
+        if (!trackingNumber) return;
+
+        if (resultsDiv) {
+            resultsDiv.innerHTML = '<p class="text-center text-gray-400">Loading tracking information...</p>';
+        }
+
+        try {
+            const response = await fetch(`/api/track?number=${encodeURIComponent(trackingNumber)}`);
+            const data = await response.json();
+
+            if (resultsDiv) {
+                if (data.error) {
+                    resultsDiv.innerHTML = `
+                        <div class="bg-red-900/30 border border-red-500 p-6 rounded-lg text-center">
+                            <p class="text-red-400">${data.error}</p>
+                        </div>
+                    `;
+                } else {
+                    resultsDiv.innerHTML = renderTrackingResult(data);
+                }
+            }
+        } catch {
+            if (resultsDiv) {
+                resultsDiv.innerHTML = `
+                    <div class="bg-red-900/30 border border-red-500 p-6 rounded-lg text-center">
+                        <p class="text-red-400">Failed to fetch tracking information. Please try again.</p>
+                    </div>
+                `;
+            }
+        }
+    });
+
+    function renderTrackingResult(data: { trackingNumber: string; status: string; origin: string; destination: string; estimatedDelivery: string; events: { date: string; time: string; location: string; status: string; description: string }[] }) {
+        const statusColors: Record<string, string> = {
+            'In Transit': 'bg-blue-500',
+            'Out for Delivery': 'bg-yellow-500',
+            'Delivered': 'bg-green-500',
+            'Processing': 'bg-purple-500'
+        };
+
+        const statusColor = statusColors[data.status] || 'bg-gray-500';
+
+        return `
+            <div class="bg-gray-800/50 p-6 rounded-lg">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <p class="text-gray-400 text-sm">Tracking Number</p>
+                        <p class="text-xl font-mono font-semibold">${data.trackingNumber}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full ${statusColor}"></span>
+                        <span class="font-semibold">${data.status}</span>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-3 gap-4 mb-8 p-4 bg-gray-900/50 rounded-lg">
+                    <div>
+                        <p class="text-gray-400 text-sm">Origin</p>
+                        <p class="font-semibold">${data.origin}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400 text-sm">Destination</p>
+                        <p class="font-semibold">${data.destination}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400 text-sm">Estimated Delivery</p>
+                        <p class="font-semibold">${data.estimatedDelivery}</p>
+                    </div>
+                </div>
+
+                <h3 class="text-lg font-semibold mb-4">Shipment History</h3>
+                <div class="space-y-4">
+                    ${data.events.map((event: { date: string; time: string; location: string; status: string; description: string }, index: number) => `
+                        <div class="flex gap-4">
+                            <div class="flex flex-col items-center">
+                                <div class="w-3 h-3 rounded-full ${index === 0 ? 'bg-primary' : 'bg-gray-600'}"></div>
+                                ${index < data.events.length - 1 ? '<div class="w-0.5 h-full bg-gray-600 mt-1"></div>' : ''}
+                            </div>
+                            <div class="pb-4">
+                                <p class="text-sm text-gray-400">${event.date} at ${event.time}</p>
+                                <p class="font-semibold">${event.status}</p>
+                                <p class="text-gray-300">${event.description}</p>
+                                <p class="text-sm text-gray-400">${event.location}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+</script>
