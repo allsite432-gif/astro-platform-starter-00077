@@ -1,19 +1,388 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="Levels Inspirational Gh | Transforming Lives Through Music & Inspiration">
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+        <div class="absolute inset-0 bg-gradient-to-br from-dark via-dark-light to-dark"></div>
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <div class="mb-6">
+                <span class="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium border border-primary/20">
+                    A God-Focused Organisation
+                </span>
+            </div>
+            <h1 class="gradient-text glow mb-6 leading-tight">
+                Levels Inspirational Gh
+            </h1>
+            <p class="text-xl sm:text-2xl text-gray-custom mb-4 max-w-3xl mx-auto font-light">
+                Transforming lives through <span class="text-primary font-medium">music</span>, <span class="text-primary font-medium">mentorship</span>, and <span class="text-primary font-medium">inspiration</span>
+            </p>
+            <p class="text-gray-custom mb-10 max-w-2xl mx-auto">
+                Levinspi Gh is dedicated to winning souls, nurturing talent, and spreading the gospel through creative ministry and inspirational outreach across the globe.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#about" class="btn btn-lg">Discover Our Mission</a>
+                <a href="#music" class="btn-outline btn-lg">Explore Our Music</a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section section-darker">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-primary text-sm font-semibold uppercase tracking-widest">Who We Are</span>
+                <h2 class="mt-3 mb-4">About <span class="gradient-text">Levinspi Gh</span></h2>
+                <p class="text-gray-custom max-w-2xl mx-auto">
+                    Rooted in faith, driven by purpose. Levels Inspirational Gh exists to transform lives and communities through the power of God's love.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <div class="card flex flex-col items-start">
+                    <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                    </div>
+                    <h3 class="mb-3 text-light">Music Ministry</h3>
+                    <p class="text-gray-custom text-sm leading-relaxed">
+                        Inspiring and winning souls through uplifting music that glorifies God and ignites passion in every listener.
+                    </p>
+                </div>
+
+                <div class="card flex flex-col items-start">
+                    <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="mb-3 text-light">Youth Development</h3>
+                    <p class="text-gray-custom text-sm leading-relaxed">
+                        Nurturing young talents and empowering the next generation with mentorship, guidance, and opportunities to grow.
+                    </p>
+                </div>
+
+                <div class="card flex flex-col items-start">
+                    <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="mb-3 text-light">Boutique & Studios</h3>
+                    <p class="text-gray-custom text-sm leading-relaxed">
+                        Levinspi Boutique & Studios showcases inspirational designs and creative productions that reflect our mission.
+                    </p>
+                </div>
+
+                <div class="card flex flex-col items-start">
+                    <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="mb-3 text-light">Global Outreach</h3>
+                    <p class="text-gray-custom text-sm leading-relaxed">
+                        Spreading the gospel and God's love across borders through mission work, outreach programs, and global ministry.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Name Meaning -->
+            <div class="card bg-gradient-to-r from-dark-lighter to-dark-light border-primary/10 text-center max-w-3xl mx-auto">
+                <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <h3 class="mb-3 text-light">The Meaning Behind "Levin"</h3>
+                <p class="text-gray-custom text-sm leading-relaxed max-w-xl mx-auto">
+                    The name <span class="text-primary font-medium">Levin</span> has its roots in the Hebrew name "Levi," meaning <span class="text-primary font-medium">"joined"</span> or <span class="text-primary font-medium">"attached."</span> In the Hebrew Bible, Levi is one of the twelve tribes of Israel, designated for priestly duties &mdash; a fitting foundation for a ministry dedicated to bringing people together in faith.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Section -->
+    <section id="music" class="section section-dark">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-primary text-sm font-semibold uppercase tracking-widest">Our Sound</span>
+                    <h2 class="mt-3 mb-6">Levinspi <span class="gradient-text">Music</span></h2>
+                    <p class="text-gray-custom mb-6 leading-relaxed">
+                        Levinspi Music blends uplifting lyrics with fresh beats, creating an inspiring vibe that motivates listeners. It's a fusion of soul-stirring messages and innovative rhythms, perfect for those seeking music that sparks positivity and energy.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center mt-0.5 shrink-0">
+                                <svg class="w-3 h-3 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-gray-custom text-sm">Soul-stirring lyrics rooted in faith and hope</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center mt-0.5 shrink-0">
+                                <svg class="w-3 h-3 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-gray-custom text-sm">Innovative rhythms and fresh, contemporary beats</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center mt-0.5 shrink-0">
+                                <svg class="w-3 h-3 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-gray-custom text-sm">Music that inspires, motivates, and wins souls</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center mt-0.5 shrink-0">
+                                <svg class="w-3 h-3 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-gray-custom text-sm">Positive energy that ignites passion and purpose</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="btn">Get In Touch</a>
+                </div>
+
+                <!-- Music Visual -->
+                <div class="relative flex justify-center">
+                    <div class="relative w-80 h-80 sm:w-96 sm:h-96">
+                        <div class="absolute inset-0 rounded-full bg-gradient-to-br from-primary/20 to-accent/10 blur-2xl"></div>
+                        <div class="absolute inset-4 rounded-full bg-dark-lighter border border-primary/20 flex items-center justify-center">
+                            <div class="text-center">
+                                <svg class="w-20 h-20 text-primary mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                                </svg>
+                                <p class="text-primary font-bold text-lg">Levinspi</p>
+                                <p class="text-gray-custom text-sm">Music Ministry</p>
+                            </div>
+                        </div>
+                        <!-- Orbit rings -->
+                        <div class="absolute inset-0 rounded-full border border-primary/5 animate-spin" style="animation-duration: 20s;"></div>
+                        <div class="absolute -inset-4 rounded-full border border-primary/5 animate-spin" style="animation-duration: 30s; animation-direction: reverse;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Christian Entertainment Section -->
+    <section id="entertainment" class="section section-darker">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-primary text-sm font-semibold uppercase tracking-widest">Christian Entertainment</span>
+                <h2 class="mt-3 mb-4">Levinspi <span class="gradient-text">Entertainment Shows</span></h2>
+                <p class="text-gray-custom max-w-2xl mx-auto">
+                    Targeting students from primary to undergraduate level, our Christian entertainment shows deliver powerful messages of transformation, modesty, and purpose.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="mb-3 text-light text-lg">Youth Transformation</h3>
+                    <p class="text-gray-custom text-sm leading-relaxed">
+                        Delivering inspirational messages that spark meaningful change in the lives of young people, from primary school to university.
+                    </p>
+                </div>
+
+                <div class="card text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="mb-3 text-light text-lg">Modesty & Purity</h3>
+                    <p class="text-gray-custom text-sm leading-relaxed">
+                        Promoting values of modesty and purity in a world dominated by social media influences, helping young people stay grounded in faith.
+                    </p>
+                </div>
+
+                <div class="card text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="mb-3 text-light text-lg">Positive Impact</h3>
+                    <p class="text-gray-custom text-sm leading-relaxed">
+                        Creating lasting positive impact through a combination of music, messaging, and personal engagement with students across all levels.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Student Levels Banner -->
+            <div class="mt-16 card bg-gradient-to-r from-dark-lighter via-dark-light to-dark-lighter border-primary/10">
+                <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-12 text-center">
+                    <div>
+                        <div class="text-primary text-2xl font-bold mb-1">Primary</div>
+                        <p class="text-gray-custom text-xs uppercase tracking-wider">School Level</p>
+                    </div>
+                    <div class="hidden sm:block w-px h-12 bg-primary/20"></div>
+                    <div>
+                        <div class="text-primary text-2xl font-bold mb-1">JHS/SHS</div>
+                        <p class="text-gray-custom text-xs uppercase tracking-wider">Secondary Level</p>
+                    </div>
+                    <div class="hidden sm:block w-px h-12 bg-primary/20"></div>
+                    <div>
+                        <div class="text-primary text-2xl font-bold mb-1">Undergrad</div>
+                        <p class="text-gray-custom text-xs uppercase tracking-wider">University Level</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Boutique Section -->
+    <section id="boutique" class="section section-dark">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Visual -->
+                <div class="relative flex justify-center order-2 lg:order-1">
+                    <div class="grid grid-cols-2 gap-4 max-w-sm">
+                        <div class="card aspect-square flex items-center justify-center bg-gradient-to-br from-primary/5 to-dark-lighter">
+                            <div class="text-center">
+                                <svg class="w-10 h-10 text-primary mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                                </svg>
+                                <p class="text-gray-custom text-xs">Designs</p>
+                            </div>
+                        </div>
+                        <div class="card aspect-square flex items-center justify-center bg-gradient-to-br from-accent/5 to-dark-lighter">
+                            <div class="text-center">
+                                <svg class="w-10 h-10 text-primary mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                <p class="text-gray-custom text-xs">Studios</p>
+                            </div>
+                        </div>
+                        <div class="card aspect-square flex items-center justify-center bg-gradient-to-br from-primary/5 to-dark-lighter">
+                            <div class="text-center">
+                                <svg class="w-10 h-10 text-primary mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                                <p class="text-gray-custom text-xs">Inspiration</p>
+                            </div>
+                        </div>
+                        <div class="card aspect-square flex items-center justify-center bg-gradient-to-br from-accent/5 to-dark-lighter">
+                            <div class="text-center">
+                                <svg class="w-10 h-10 text-primary mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                                </svg>
+                                <p class="text-gray-custom text-xs">Boutique</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2">
+                    <span class="text-primary text-sm font-semibold uppercase tracking-widest">Creative Hub</span>
+                    <h2 class="mt-3 mb-6">Levinspi <span class="gradient-text">Boutique & Studios</span></h2>
+                    <p class="text-gray-custom mb-6 leading-relaxed">
+                        Our Boutique & Studios is where creativity meets inspiration. We showcase designs and productions that carry a message of faith, hope, and purpose &mdash; extending the Levinspi vision into fashion and creative arts.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center mt-0.5 shrink-0">
+                                <svg class="w-3 h-3 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-gray-custom text-sm">Inspirational fashion and apparel designs</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center mt-0.5 shrink-0">
+                                <svg class="w-3 h-3 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-gray-custom text-sm">Professional recording and production studios</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center mt-0.5 shrink-0">
+                                <svg class="w-3 h-3 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-gray-custom text-sm">Creative content that reflects faith and values</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="btn">Visit Our Boutique</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="section section-darker">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-primary text-sm font-semibold uppercase tracking-widest">Our Founder</span>
+            <h2 class="mt-3 mb-8">Derrick <span class="gradient-text">Owusu-Twum</span></h2>
+
+            <div class="card bg-gradient-to-br from-dark-lighter to-dark-light border-primary/10 max-w-2xl mx-auto">
+                <div class="w-24 h-24 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center mx-auto mb-6">
+                    <span class="text-dark text-3xl font-bold">DO</span>
+                </div>
+                <h3 class="text-light mb-2">Derrick Owusu-Twum</h3>
+                <p class="text-primary text-sm font-medium mb-4">Founder, Levels Inspirational Gh</p>
+                <p class="text-gray-custom text-sm leading-relaxed mb-6 max-w-lg mx-auto">
+                    Leading the Levinspi vision with passion and purpose, Derrick personally spearheads the Christian entertainment shows and outreach programs that are transforming lives across Ghana and beyond. His commitment to youth development and gospel ministry drives every aspect of the organisation.
+                </p>
+                <a href="mailto:levinspiotderrick@gmail.com" class="btn">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    Contact Derrick
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section section-dark">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="relative">
+                <div class="absolute inset-0 bg-primary/5 rounded-3xl blur-xl"></div>
+                <div class="relative card bg-gradient-to-br from-dark-lighter to-dark-light border-primary/20 py-16">
+                    <h2 class="mb-4">Join the <span class="gradient-text">Levinspi</span> Movement</h2>
+                    <p class="text-gray-custom mb-8 max-w-xl mx-auto">
+                        Be part of a God-focused community transforming lives through music, mentorship, and inspiration. Together, we can make an impact.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="mailto:levinspiotderrick@gmail.com" class="btn btn-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            Get In Touch
+                        </a>
+                        <a href="#about" class="btn-outline btn-lg">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
 </Layout>

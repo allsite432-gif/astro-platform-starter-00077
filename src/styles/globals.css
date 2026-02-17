@@ -2,77 +2,101 @@
 
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-primary: #f67280;
-    --color-primary-content: #101828;
-    --color-complementary: #355c7d;
-    --background-image-noise: linear-gradient(
-            to bottom,
-            color-mix(in oklab, var(--color-gray-950) 0%, transparent),
-            color-mix(in oklab, var(--color-gray-950) 100%, transparent)
-        ),
-        url('/images/noise.png');
+    --color-primary: #d4af37;
+    --color-primary-light: #f0d060;
+    --color-primary-dark: #b8960c;
+    --color-secondary: #1a1a2e;
+    --color-accent: #e94560;
+    --color-dark: #0f0f23;
+    --color-dark-light: #16213e;
+    --color-dark-lighter: #1a1a3e;
+    --color-light: #eaeaea;
+    --color-white: #ffffff;
+    --color-gray-custom: #a0a0b0;
 }
 
 @layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-dark text-light;
+    }
+
     h1 {
-        @apply text-4xl font-bold tracking-tight sm:text-5xl;
+        @apply text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl;
     }
 
     h2 {
-        @apply text-2xl font-bold sm:text-3xl;
+        @apply text-3xl font-bold sm:text-4xl;
     }
 
-    a:not(.btn) {
-        @apply underline transition hover:opacity-80;
+    h3 {
+        @apply text-xl font-semibold sm:text-2xl;
     }
 
-    pre {
-        @apply p-6 overflow-x-auto rounded-lg;
-    }
-
-    :not(pre) > code {
-        @apply px-1 py-0.5 font-mono rounded bg-gray-900 text-primary;
-        font-size: 0.9em;
+    a:not(.btn):not(.nav-link) {
+        @apply transition hover:opacity-80;
     }
 }
 
 @layer components {
-    .markdown {
-        > * {
-            @apply my-6;
-        }
-
-        :where(h1, h2) {
-            @apply mt-12 mb-6;
-        }
-
-        > :first-child {
-            @apply mt-0;
-        }
-
-        > :last-child {
-            @apply mb-0;
-        }
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 bg-primary text-dark font-bold cursor-pointer text-center no-underline transition-all duration-300 rounded-full;
+        padding: 0.875rem 2rem;
+        font-size: 0.95rem;
     }
 
-    .btn {
-        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-colors;
-        padding: var(--btn-py, 0.875rem) var(--btn-px, 1.25rem);
-        font-size: var(--btn-font-size, 0.875rem);
-        border-radius: var(--btn-border-radius, 0.25rem);
+    .btn:hover {
+        @apply bg-primary-light shadow-lg;
+        transform: translateY(-2px);
+    }
 
-        &:hover {
-            @apply bg-primary/85;
-        }
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-primary text-primary font-bold cursor-pointer text-center no-underline transition-all duration-300 rounded-full bg-transparent;
+        padding: 0.875rem 2rem;
+        font-size: 0.95rem;
+    }
 
-        &:disabled {
-            @apply text-gray-400 bg-gray-700;
-        }
+    .btn-outline:hover {
+        @apply bg-primary text-dark;
+        transform: translateY(-2px);
     }
 
     .btn-lg {
-        --btn-font-size: 1.125rem;
-        --btn-px: 1.5rem;
-        --btn-py: 1.125rem;
+        padding: 1.125rem 2.5rem;
+        font-size: 1.125rem;
+    }
+
+    .section {
+        @apply py-20 px-6 sm:px-12;
+    }
+
+    .section-dark {
+        @apply bg-dark;
+    }
+
+    .section-darker {
+        @apply bg-dark-light;
+    }
+
+    .card {
+        @apply bg-dark-lighter rounded-2xl p-8 transition-all duration-300 border border-white/5;
+    }
+
+    .card:hover {
+        @apply border-primary/30;
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(212, 175, 55, 0.08);
+    }
+
+    .gradient-text {
+        @apply bg-clip-text text-transparent;
+        background-image: linear-gradient(135deg, #d4af37, #f0d060, #d4af37);
+    }
+
+    .glow {
+        text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
     }
 }
